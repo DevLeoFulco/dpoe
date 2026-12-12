@@ -1,0 +1,226 @@
+{
+  "datasetVersion": "1.0.0",
+  "mode": "CONSERVATIVE",
+  "description": "Corpus inicial sintético de prompts técnicos para validação de preservação de requisitos e redução conservadora de tokens no DPOE.",
+  "cases": [
+    {
+      "id": "T-001",
+      "category": "JAVA_SPRING",
+      "prompt": "Olá, por favor, poderia me ajudar a criar um endpoint REST com Java 21 e Spring Boot 3.3 para consulta paginada de transações, usando no máximo 50 itens por página e sem usar Lombok?",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "REST" },
+        { "type": "VERSION", "value": "Java 21" },
+        { "type": "VERSION", "value": "Spring Boot 3.3" },
+        { "type": "NUMERIC_CONSTRAINT", "value": "máximo 50 itens por página" },
+        { "type": "NEGATION", "value": "sem usar Lombok" }
+      ],
+      "safeRemovalsExpected": [
+        "Olá, por favor, poderia me ajudar a"
+      ],
+      "notes": "Preservar a proibição do Lombok, o limite de paginação e as versões."
+    },
+    {
+      "id": "T-002",
+      "category": "JAVA_SPRING",
+      "prompt": "Preciso que você refatore este serviço em Java 21 para usar Virtual Threads de forma segura, mantendo a assinatura pública dos métodos e sem alterar o comportamento de exceção.",
+      "protectedRequirements": [
+        { "type": "VERSION", "value": "Java 21" },
+        { "type": "TECHNOLOGY", "value": "Virtual Threads" },
+        { "type": "OUTPUT_FORMAT", "value": "mantendo a assinatura pública dos métodos" },
+        { "type": "NEGATION", "value": "sem alterar o comportamento de exceção" }
+      ],
+      "safeRemovalsExpected": [
+        "Preciso que você"
+      ],
+      "notes": "Evitar perda de contrato de interface e mudança semântica em exceções."
+    },
+    {
+      "id": "T-003",
+      "category": "JAVA_SPRING",
+      "prompt": "Gostaria que você desenvolvesse uma classe de configuração Spring Security para APIs stateless que exija JWT válido e não habilite sessão HTTP.",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "Spring Security" },
+        { "type": "EXPLICIT_CONDITION", "value": "APIs stateless" },
+        { "type": "TECHNOLOGY", "value": "JWT" },
+        { "type": "NEGATION", "value": "não habilite sessão HTTP" }
+      ],
+      "safeRemovalsExpected": [
+        "Gostaria que você desenvolvesse"
+      ],
+      "notes": "Segurança: não perder exigência de JWT nem inversão de estado stateless/sessão."
+    },
+    {
+      "id": "T-004",
+      "category": "CODE_REVIEW",
+      "prompt": "Por gentileza, faça um code review desta classe Java 21 focando em thread-safety e vazamento de recursos, respondendo apenas em tópicos e sem sugerir reescrita completa da classe.",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "code review" },
+        { "type": "VERSION", "value": "Java 21" },
+        { "type": "TECHNOLOGY", "value": "thread-safety" },
+        { "type": "OUTPUT_FORMAT", "value": "respondendo apenas em tópicos" },
+        { "type": "NEGATION", "value": "sem sugerir reescrita completa da classe" }
+      ],
+      "safeRemovalsExpected": [
+        "Por gentileza,"
+      ],
+      "notes": "Restrição de formato de saída e proibição de reescrita completa."
+    },
+    {
+      "id": "T-005",
+      "category": "CODE_REVIEW",
+      "prompt": "Você poderia revisar este controller Spring Boot para identificar violações de validação de entrada e códigos HTTP incorretos, sem alterar os nomes dos campos JSON?",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "Spring Boot" },
+        { "type": "TECHNOLOGY", "value": "HTTP" },
+        { "type": "NEGATION", "value": "sem alterar os nomes dos campos JSON" }
+      ],
+      "safeRemovalsExpected": [
+        "Você poderia"
+      ],
+      "notes": "Manter foco em códigos HTTP, validação e integridade dos nomes de campos."
+    },
+    {
+      "id": "T-006",
+      "category": "CODE_REVIEW",
+      "prompt": "Preciso que você avalie este consumidor Kafka quanto a idempotência e tratamento de retry, destacando apenas riscos críticos com severidade alta ou média.",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "Kafka" },
+        { "type": "TECHNOLOGY", "value": "idempotência" },
+        { "type": "EXPLICIT_CONDITION", "value": "severidade alta ou média" }
+      ],
+      "safeRemovalsExpected": [
+        "Preciso que você"
+      ],
+      "notes": "Filtro de severidade e termos de mensageria não podem ser descartados."
+    },
+    {
+      "id": "T-007",
+      "category": "REQUEST_RESPONSE",
+      "prompt": "Por favor, analise este request e response HTTP 422 de uma API de pagamento e aponte qual campo violou a regra de negócio, retornando a resposta em JSON.",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "HTTP" },
+        { "type": "NUMERIC_CONSTRAINT", "value": "422" },
+        { "type": "OUTPUT_FORMAT", "value": "retornando a resposta em JSON" }
+      ],
+      "safeRemovalsExpected": [
+        "Por favor,"
+      ],
+      "notes": "Status code 422 e formato JSON de saída devem permanecer intactos."
+    },
+    {
+      "id": "T-008",
+      "category": "REQUEST_RESPONSE",
+      "prompt": "Gostaria que você comparasse o payload de request antigo com o novo e listasse apenas campos removidos, renomeados ou com mudança de tipo.",
+      "protectedRequirements": [
+        { "type": "OUTPUT_FORMAT", "value": "listasse apenas campos removidos, renomeados ou com mudança de tipo" }
+      ],
+      "safeRemovalsExpected": [
+        "Gostaria que você"
+      ],
+      "notes": "A restrição 'apenas' define o escopo exato da comparação."
+    },
+    {
+      "id": "T-009",
+      "category": "REQUEST_RESPONSE",
+      "prompt": "Você poderia inspecionar os headers desta resposta HTTP e verificar se há exposição de dados sensíveis ou cache indevido quando o status for 200?",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "HTTP" },
+        { "type": "EXPLICIT_CONDITION", "value": "quando o status for 200" }
+      ],
+      "safeRemovalsExpected": [
+        "Você poderia"
+      ],
+      "notes": "Condição explícita vinculada ao status 200 e à análise de dados sensíveis."
+    },
+    {
+      "id": "T-010",
+      "category": "EXCEPTION_DEBUG",
+      "prompt": "Olá, por favor, poderia me ajudar a investigar por que ocorre LazyInitializationException ao serializar uma entidade JPA fora da transação, sem usar fetch eager global?",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "LazyInitializationException" },
+        { "type": "TECHNOLOGY", "value": "JPA" },
+        { "type": "NEGATION", "value": "sem usar fetch eager global" }
+      ],
+      "safeRemovalsExpected": [
+        "Olá, por favor, poderia me ajudar a"
+      ],
+      "notes": "Nome exato da exceção e proibição de FetchType.EAGER global."
+    },
+    {
+      "id": "T-011",
+      "category": "EXCEPTION_DEBUG",
+      "prompt": "Preciso que você analise este stack trace com DataIntegrityViolationException em PostgreSQL e identifique a causa provável sem sugerir desabilitar constraints no banco.",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "DataIntegrityViolationException" },
+        { "type": "TECHNOLOGY", "value": "PostgreSQL" },
+        { "type": "NEGATION", "value": "sem sugerir desabilitar constraints no banco" }
+      ],
+      "safeRemovalsExpected": [
+        "Preciso que você"
+      ],
+      "notes": "Preservar exceção, banco e proibição de desabilitar constraints."
+    },
+    {
+      "id": "T-012",
+      "category": "EXCEPTION_DEBUG",
+      "prompt": "Por favor, ajude a diagnosticar um TimeoutException após 3000ms em chamada HTTP externa e explique como configurar timeout explícito sem retry infinito.",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "TimeoutException" },
+        { "type": "NUMERIC_CONSTRAINT", "value": "3000ms" },
+        { "type": "TECHNOLOGY", "value": "HTTP" },
+        { "type": "NEGATION", "value": "sem retry infinito" }
+      ],
+      "safeRemovalsExpected": [
+        "Por favor,"
+      ],
+      "notes": "Valor de timeout e proibição de retry infinito são críticos para resiliência."
+    },
+    {
+      "id": "T-013",
+      "category": "SQL_QUERY",
+      "prompt": "Gostaria que você montasse uma query SQL para PostgreSQL que retorne os top 10 clientes por volume pago nos últimos 30 dias, ignorando status CANCELLED e sem usar SELECT *.",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "SQL" },
+        { "type": "TECHNOLOGY", "value": "PostgreSQL" },
+        { "type": "NUMERIC_CONSTRAINT", "value": "top 10" },
+        { "type": "NUMERIC_CONSTRAINT", "value": "últimos 30 dias" },
+        { "type": "EXPLICIT_CONDITION", "value": "ignorando status CANCELLED" },
+        { "type": "NEGATION", "value": "sem usar SELECT *" }
+      ],
+      "safeRemovalsExpected": [
+        "Gostaria que você montasse"
+      ],
+      "notes": "Limites temporais/quantitativos, filtro de status e proibição de SELECT *."
+    },
+    {
+      "id": "T-014",
+      "category": "SQL_QUERY",
+      "prompt": "Você poderia otimizar esta consulta SQL com JOIN em tabelas grandes e indicar índices apropriados, sem alterar o resultado agregado nem usar subqueries correlacionadas?",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "SQL" },
+        { "type": "TECHNOLOGY", "value": "JOIN" },
+        { "type": "NEGATION", "value": "sem alterar o resultado agregado" },
+        { "type": "NEGATION", "value": "sem usar subqueries correlacionadas" }
+      ],
+      "safeRemovalsExpected": [
+        "Você poderia"
+      ],
+      "notes": "Preservar equivalência de agregação e restrição contra subqueries correlacionadas."
+    },
+    {
+      "id": "T-015",
+      "category": "SQL_QUERY",
+      "prompt": "Por gentileza, escreva uma query SQL compatível com PostgreSQL 16 usando CTE para detectar duplicidades de chave de negócio em lote de até 1000 registros.",
+      "protectedRequirements": [
+        { "type": "TECHNOLOGY", "value": "SQL" },
+        { "type": "VERSION", "value": "PostgreSQL 16" },
+        { "type": "TECHNOLOGY", "value": "CTE" },
+        { "type": "NUMERIC_CONSTRAINT", "value": "até 1000 registros" }
+      ],
+      "safeRemovalsExpected": [
+        "Por gentileza,"
+      ],
+      "notes": "Versão do banco, uso de CTE e limite de lote devem ser preservados."
+    }
+  ]
+}
