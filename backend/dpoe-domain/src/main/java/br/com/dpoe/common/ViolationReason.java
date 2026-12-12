@@ -1,0 +1,9 @@
+package br.com.dpoe.common;
+
+public enum ViolationReason {
+    MISSING_PROTECTED_VALUE,
+    NEGATION_LOST_OR_INVERTED,
+    VERSION_MISMATCH,
+    NUMERIC_CONSTRAINT_CHANGED,
+    CONDITION_OR_FORMAT_ALTERED
+}
